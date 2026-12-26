@@ -176,7 +176,7 @@ export class Game {
     this.wake(); this.sound?.play('tap')
     this.load(new Run(LEVELS[i])); this.mood(i); this.ui.play()
     this.view.update(this.run.vehicle, this.run.vehicle.position, 0, 0, true)
-    setTimeout(() => { if (this.mode === 'playing' && this.run.time < 1) this.tip('start', `Deliver all five ${this.ui.box}s. Look for the signposts: other tracks can be dead ends`) }, 500)
+    setTimeout(() => { if (this.mode === 'playing' && this.run.time < 1) this.tip('start', `Deliver all five ${this.ui.box}s. Look for the signposts.`) }, 500)
   }
   pause() {
     if (this.mode === 'playing') { this.mode = 'paused'; this.ui.pause(); this.sound?.setActive(false) }

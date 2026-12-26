@@ -254,7 +254,7 @@ export class Scenery {
     this.root.add(floor, signs)
     this.water(level, kit, theme, terrain); this.rails(level.rail, kit, terrain)
     this.roads(level.tracks, kit, theme)
-    town(kit, z0)
+    town(kit, z0, level.road)
 
     const slope: Slope = { layers: theme.hill, trees: def.snow ? [0x2f6f46, 0x3a7a50] : theme.tints, snow: def.snow > 0 }
     // Buildings at the deliveries, landmarks, and whatever shuts the dead ends.

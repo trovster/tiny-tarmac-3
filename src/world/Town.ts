@@ -3,6 +3,7 @@ import type { Object3D } from 'three'
 import { seeded, shade } from './Shapes'
 import type { Batch, Colour, Grid } from './Shapes'
 import { DEPOT_X, TOWN } from './Terrain'
+import type { Point } from './Terrain'
 
 // The edge of the town from the first game, wrapped round the depot. The houses come from tiny-tarmac/src/town/Scenery.ts.
 export const YELLOW = 0xffbe3d, INK = 0x24262c
@@ -135,7 +136,7 @@ export function lamp(kit: Kit, x: number, z: number, ry: number) {
 }
 
 /** The depot yard with houses behind it and to both sides, so the only way to go is out into the fields. */
-export function town(kit: Kit, z0: number) {
+export function town(kit: Kit, z0: number, road: Point[]) {
   const { ground, solid, glass, rand } = kit, { east, reach, back } = TOWN, west = -470
   // Paving, then streets.
   for (let x = west; x < east; x += 10) for (let z = -reach; z < reach; z += 8) { const w = Math.min(10, east - x); ground.at(x + w / 2, z0 + z + 4).quad(shade(PAVING, 0.86 + rand() * 0.08), w, 8, 0, 0, 0.03) }
@@ -179,7 +180,10 @@ export function town(kit: Kit, z0: number) {
     for (let i = 0; i < 8; i++) b.quad(PAINT, 0.35, 1.5, s * 12.6 - 2, -3.6 + i, 0.055, s * 0.8)
   }
   words(kit, 'DEPOT', '#ffbe3d', 6.4, DEPOT_X, z0 + 3.85, 0)
-  words(kit, 'MIND THE TREES', '#d8d2c4', 9.6, east + 14, z0 - 1.9, 0)
+  // Painted on the left-hand lane, turned to follow the road.
+  const roadZ = (x: number) => { const i = road.findIndex(p => p.x > x), a = road[i - 1], b = road[i]; return a.z + (b.z - a.z) * (x - a.x) / (b.x - a.x) }
+  const x = east + 14, turn = Math.atan2(roadZ(x + 4.8) - roadZ(x - 4.8), 9.6)
+  words(kit, 'MIND THE TREES', '#d8d2c4', 9.6, x + 1.9 * Math.sin(turn), roadZ(x) - 1.9 * Math.cos(turn), -turn)
   // The warehouse stands back from the yard, so the boxes on its dock can be seen from above.
   const p = { x: DEPOT_X + 1, z: z0 + 14.4 }, w = solid.put(p), g = glass.put(p)
   w.box(0x8d8f98, 28.6, 3.9, 6.6, { z: 1.4 })

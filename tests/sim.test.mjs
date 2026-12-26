@@ -283,6 +283,12 @@ test('run: recovering puts the truck on a track, upright, facing along it', () =
   for (let t = 0; t < 3; t += DT) r.step(DT, idle)
   assert(r.vehicle.up.y > 0.9); assert(r.terrain.nearest(r.vehicle.position.x, r.vehicle.position.z).d < 1)
 })
+test('run: recovering never puts the truck in the closed end of a track', () => {
+  for (const def of T.LEVELS) {
+    const r = new R.Run(def), closed = r.level.tracks.filter(t => t.shut).flatMap(t => t.pts.slice(-4))
+    for (const p of closed) { r.vehicle.reset(p.x, p.z, 0); r.recover(); const v = r.vehicle.position; assert(!closed.some(q => Math.hypot(q.x - v.x, q.z - v.z) < 1), `${def.id}: put back in a dead end near ${p.x.toFixed(0)},${p.z.toFixed(0)}`) }
+  }
+})
 test('run: stars', () => {
   const [d] = T.LEVELS
   assert.deepEqual(R.starsFor(d, d.par, 0), [true, true, true]); assert.deepEqual(R.starsFor(d, d.par + 1, 2), [true, false, false])
