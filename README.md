@@ -6,7 +6,7 @@
 
 [![Play Tiny Tarmac 3](play-the-game.svg)](https://tiny-tarmac-3.games.trovster.com)
 <br>
-[Find out more](https://games.trovster.com/tiny-tarmac-3/)
+[Find out more](https://games.trovster.com/tiny-tarmac/3/)
 
 The third [Tiny Tarmac](https://github.com/trovster/tiny-tarmac), after the [desert](https://github.com/trovster/tiny-tarmac-2): out of town and into the woods. You start at the depot on the edge of town with every package already on the truck, and five places to deliver them. Stay on the main road, try the forest tracks, or drive straight through the crops. A few tracks are shortcuts, but more of them end at a roadblock, a rock fall, a log pile or a fallen tree, and if you wander too far from every track you are lost.
 
